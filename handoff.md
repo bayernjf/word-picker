@@ -1,17 +1,18 @@
 # WordPicker Handoff Document
 
-> Last updated: 2026-08-05 (Image OCR temporarily hidden via IMAGE_OCR_ENABLED flag)
+> Last updated: 2026-12-01 (2026-12-01 status check: branch `dev` in sync with origin, image OCR still hidden behind `IMAGE_OCR_ENABLED = false`)
+> 2026-08-05 note: Image OCR temporarily hidden via `IMAGE_OCR_ENABLED` flag
 
 ## 待办登记（标准）
 
 > 本段是本产品唯一活跃待办入口；详细背景见下方原有章节。
-> 最近同步：2026-08-05
+> 最近同步：2026-12-01
 
 <!-- tier:todos v1 -->
 | id | title | status | priority | owner | next | evidence | updated |
 |---|---|---|---|---|---|---|---|
-| WP-01 | push `feature/20260602` 的 effects commits | open | p1 | owner | 完成 `ensureOffscreenDocument` 修复后 push 并合并 | `handoff.md` Current Branch Status | 2026-08-05 |
-| WP-02 | Image OCR 重新启用评估 | open | p2 | self | 完成 service worker 修复后评估恢复 `IMAGE_OCR_ENABLED` | `handoff.md` 头部 | 2026-08-05 |
+| WP-01 | push `feature/20260602` 的 effects commits | done | p1 | owner | 已闭环（2026-12-01 复核）：该分支本地与远端均已不存在；当前 `dev`，`origin/dev..HEAD` = 0、`origin/main..HEAD` = 0 | `git branch -a`、`git rev-list --count` 实测 | 2026-12-01 |
+| WP-02 | Image OCR 重新启用评估 | open | p2 | self | 2026-12-01 复核：`IMAGE_OCR_ENABLED` 仍为 `false`（`content/content-script.ts:81`）；已完成 service worker 修复，可开始评估恢复 | `grep -n IMAGE_OCR_ENABLED content/content-script.ts` | 2026-12-01 |
 <!-- /tier:todos -->
 
 ## Project Overview
@@ -23,14 +24,29 @@ WordPicker is a cross-browser (Chrome/Edge/Safari) English word-picking extensio
 - **Test**: Vitest (unit/integration) + Playwright (e2e)
 - **Backend**: WordBase (`https://word-base.pages.dev`, API at root domain, frontend at `/app`)
 
-## Current Branch Status
+## Current Branch Status（2026-12-01 复核）
 
 | Project | Branch | Unpushed Commits | Status |
 |---------|--------|-----------------|--------|
-| word-picker | `feature/20260602` | 3 commits (new effects) | Ready to push |
-| word-base | `feature/20260604` | 0 | Clean |
+| word-picker | `dev` | 0（`origin/dev..HEAD` = 0、`origin/main..HEAD` = 0） | 与远端同步；`feature/20260602` 已合入并删除；最新 tag `v1.0.8`（2026-11-28，`main` 合并 PR #67，merge commit `f29b1c1`） |
+| word-base | `dev` | 0 | 同步（`feature/20260604` 已不存在） |
+
+> 2026-08-05 快照（历史）：word-picker 在 `feature/20260602`、3 commits 待推送；word-base 在 `feature/20260604`、clean。
 
 ## Recent Commits (word-picker)
+
+```
+9694dc8 2026-11-26 docs(handoff): add machine-readable todo register
+bae303f 2026-11-04 docs: explain content script esbuild bundling
+ff02f17 2026-11-03 perf(content): match words in a window around the caret
+27d7721 2026-11-03 refactor(content): single-source lookup helpers
+e3c8f29 2026-11-03 fix(messaging): unify sendMessage default timeout at 10s
+7e10fe9 2026-11-03 fix(export): escape Anki card content
+df015d3 2026-11-03 fix(sync): merge pulled words per-word by timeUpdated
+7b68723 2026-11-03 fix(sync): quarantine conflicting words into a dead-letter queue
+```
+
+### 2026-08-05 快照（历史）
 
 ```
 [uncommitted] fix(service): rewrite ensureOffscreenDocument, fix OCR never working
