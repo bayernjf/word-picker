@@ -1,4 +1,4 @@
-# WordPicker Handoff Document
+# Handoff — word-picker
 
 > Last updated: 2026-12-01 (2026-12-01 status check: branch `dev` in sync with origin, image OCR still hidden behind `IMAGE_OCR_ENABLED = false`)
 > 2026-08-05 note: Image OCR temporarily hidden via `IMAGE_OCR_ENABLED` flag
@@ -14,6 +14,21 @@
 | WP-01 | push `feature/20260602` 的 effects commits | done | p1 | owner | 已闭环（2026-12-01 复核）：该分支本地与远端均已不存在；当前 `dev`，`origin/dev..HEAD` = 0、`origin/main..HEAD` = 0 | `git branch -a`、`git rev-list --count` 实测 | 2026-12-01 |
 | WP-02 | Image OCR 重新启用评估 | open | p2 | self | 2026-12-01 复核：`IMAGE_OCR_ENABLED` 仍为 `false`（`content/content-script.ts:81`）；已完成 service worker 修复，可开始评估恢复 | `grep -n IMAGE_OCR_ENABLED content/content-script.ts` | 2026-12-01 |
 <!-- /tier:todos -->
+
+## 当前状态
+
+Tier 2 取词工具；`dev` 与远端同步，当前 1 项 open、1 项 done。
+
+
+## 文档地图
+
+- 文档入口：`docs/README.md`。
+- 待办入口：本文件 `## 待办登记（标准）`。
+
+## 归档惯例
+
+- 最近 5 条变更保留在本文件；更早记录滚入 `docs/handoff-archive-YYYY-MM-DD.md`。
+- 归档文件冻结只读，不再追加新决策。
 
 ## Project Overview
 
