@@ -322,3 +322,9 @@ interface Word {
 - 不要把多个无关改动合成一个 commit，按原子规则拆分
 - 不要给代码加注释（除非用户明确要求）
 - 不要主动创建 .md 文档（用户明确要求才创建）
+
+## 全局文档与 Git 规范
+
+- Git 分支、提交、PR：遵循 [`bayjf/docs/GIT-CONVENTION.md`](../bayjf/docs/GIT-CONVENTION.md)。
+- 文档目录、命名、handoff 与归档：遵循 [`bayjf/docs/DOC-CONVENTION.md`](../bayjf/docs/DOC-CONVENTION.md)。
+- 本仓文档入口：[`docs/README.md`](docs/README.md)。
