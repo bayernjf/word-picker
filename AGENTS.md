@@ -215,6 +215,8 @@ interface Word {
 
 ## Git 工作流
 
+Git 分支、提交与 PR 规则统一遵循 `../bayjf/docs/GIT-CONVENTION.md`（远程兜底 [GitHub](https://github.com/bayernjf/bayjf/blob/dev/docs/GIT-CONVENTION.md)）；临时分支 `feature/<描述>` / `fix/<描述>` 为可选，合入后删除。
+
 ### 分支与发版规则
 
 | 维度 | `dev` 分支 | `main` 分支 |
@@ -233,41 +235,9 @@ interface Word {
 
 手动指定版本发布：`git tag v1.2.3 && git push origin v1.2.3` 触发对应版本正式 Release。
 
-功能/修复开发请使用 `feature/<描述>` / `fix/<描述>` 分支，不要直接在 main/dev 上提交。
-
-### 提交指令（开发者说以下话时执行）
-
-#### 「提交代码」—— 仅 commit + push 当前分支
-
-1. `git status` 检查
-2. **先验证**：`npm run build:ts` + `npm test` + `npm run lint`，失败则停止并报告
-3. 按 `.trae/rules/git-commit-message.md` 规则拆分原子 commit（**不要 squash 成一个 commit**，按文件类型/业务模块/独立功能拆分）
-4. 每个 commit 使用 Conventional Commits 格式（type(scope): subject + body）
-5. `git push origin <当前分支>`
-
-#### 「提交代码并合并到 dev」
-
-1. 同上步骤 1-3（验证 + 原子提交 + push）
-2. `git fetch origin dev`
-3. 冲突预检：`git merge --no-commit --no-ff origin/dev`
-   - 有冲突 → `git merge --abort`，报告冲突文件列表，**停止，不自动解决**
-   - 无冲突 → `git merge --abort` 继续
-4. `gh pr create --base dev --head <当前分支>` 创建 PR（使用 PR 模板）
-5. `git checkout dev && git pull origin dev && git merge --no-ff <当前分支> && git push origin dev`
-6. 输出 PR 链接 + merge 结果，`git checkout <原分支>`
-
-#### 「创建 PR」—— 仅建 PR 不合并
-
-1. 验证 + 提交推送后，`gh pr create` 即停止，输出 PR 链接等待 review
-
 ### 合并到 main
 
 **不自动**。必须手动从 `dev` 提 PR 到 `main`，review 后合并。合并后 CI 自动 bump patch 版本、注入 manifest、打包、创建 GitHub Release（详见上方"分支与发版规则"表）。
-
-### 冲突规则
-
-- **禁止 AI 自动解决冲突**，列出文件和冲突类型，等待开发者处理
-- 开发者说「继续合并」后从冲突检查步骤继续
 
 ---
 
@@ -317,7 +287,6 @@ interface Word {
 - 不要在 service worker 里访问 window/document/import.meta
 - 不要在 shared/lib 里引用 content/popup/options 特有 DOM API
 - 不要创建假的占位图标/图片文件，必须用真实 PNG/SVG
-- 不要直接在 main/dev 分支上提交，用 feature/fix 分支
 - 不要手动改 dist/ 目录（构建产物）
 - 不要把多个无关改动合成一个 commit，按原子规则拆分
 - 不要给代码加注释（除非用户明确要求）
